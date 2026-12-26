@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.pyc
+pytest-cache-files-*/
+backend/.venv/
+backend/*.egg-info/
+.pytest_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# 数据与日志（本地生成，不入库）
+data/
+logs/
+backups/
+.pip-tmp/
+# E2E 隔离落点（logs_e2e\data · \logs · 冻结母本 frozen\ 最大 ~2.6GB，2026-09-19 R263 加）
+logs_e2e/
+
+# 环境变量与密钥（绝不入库；保留 .env.example 作为模板）
+.env
+.env.local
+*.key
+
+# 系统杂物
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 回放面板缓存（Claude 短线攻坚用，单文件 ~700-900MB，2026-09-11 DSH 加）
+.cache/
+
+# ── 回滚残留与临时件（2026-09-25 DSH 基线提交时加）────────────────────────────
+# 来历：当日实测未跟踪 **719** 条 / 41.1 MB，其中 `.bak-*` **119** 条、临时目录 **68** 条、
+# `.cb_tmp/*.db` 单个 932 KB。若 `git add <目录>` 会把这些一起吞进去 ⇒ 先在此排除。
+# 说明：gitignore **只作用于未跟踪件**，对已跟踪文件无效 ⇒ 加这些不会影响既有纳管件。
+*.bak
+*.bak-*
+*.bak_*
+Temp/
+_tmp/
+.cb_tmp/
+_tmp_*.py
+*.tsbuildinfo
+=ro
+
+# 视觉回归基线图（2026-09-25 DSH 基线提交；老大当日拍「纳入」）
+# 只入库**参考面** `backstop/baseline/`（33 件 / 11.5 MB）+ 根 `manifest.json`；
+# **不入库运行输出面** `backstop/current/`（每次跑都重生成，9.8 MB）—— 语义上它就是「本次结果」，不是基线。
+frontend/e2e/backstop/current/
+tmp_*/
+# 只锚在 scripts/ 根（不递归）⇒ scripts/archive/tmp_*.py 属归档历史，仍可提交
+scripts/tmp_*
+_dsh_tmp/
+
+# DSH 2026-10-02: 运行态回执流水不该进版本（十一攻坚#9）
+**/review-receipts/
+**/receipts.jsonl
+**/test_report.json
+
+# AOCI agent host integration (machine-bound; do not commit)
+.mcp.json
+.mcp.json.backup.*
+.dsh-code-index/
